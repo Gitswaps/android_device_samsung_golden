@@ -1,12 +1,12 @@
 #
 # Copyright (C) 2013 The Android Open Source Project
-# Copyright (C) 2013 Óliver García Albertos (oliverarafo@gmail.com)
+# Copyright (C) 2013 Oliver Garcia Albertos (oliverarafo@gmail.com)
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
-#      http://www.apache.org/licenses/LICENSE-2.0
+#      http://apache.org
 #
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
@@ -15,7 +15,10 @@
 # limitations under the License.
 #
 
-# Inherit CM common Phone stuff.
+# Activer Android Go (indispensable pour les 1 Go de RAM du GT-I8190)
+$(call inherit-product, build/make/target/product/go_defaults_common.mk)
+
+# Inherit LineageOS common phone stuff
 $(call inherit-product-if-exists, vendor/lineage/config/common_full_phone.mk)
 
 # Inherit device configuration
@@ -30,7 +33,3 @@ PRODUCT_MANUFACTURER := samsung
 
 TARGET_SCREEN_HEIGHT := 800
 TARGET_SCREEN_WIDTH := 480
-
-# Set build fingerprint and ID
-#BUILD_ID := TRIANA00$(shell date -u +%Y%m%d)
-#PRODUCT_BUILD_PROP_OVERRIDES += PRODUCT_NAME=cm_golden BUILD_FINGERPRINT=cyanogenmod/cm_golden/golden:4.4.2/$(BUILD_ID) PRIVATE_BUILD_DESC="SGH-T599X 4.4.2"
